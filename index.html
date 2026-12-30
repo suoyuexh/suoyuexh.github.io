@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mengxiang Zhang — Academic Homepage</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #5c6b7a;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --border: #e3e8ef;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 1px 3px rgba(16,24,40,.04);
+  }
+  .avatar {
+    width: 108px; height: 108px; border-radius: 50%;
+    background: linear-gradient(135deg, #0f766e, #5eead4);
+    color: #fff; font-size: 36px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; letter-spacing: 1px;
+  }
+  .identity h1 { font-size: 28px; letter-spacing: -.3px; }
+  .identity .role { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .contact { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+  .contact a { color: var(--accent); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .contact span { color: var(--muted); }
+
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-top: 22px;
+    box-shadow: 0 1px 3px rgba(16,24,40,.04);
+  }
+  section h2 {
+    font-size: 19px; margin-bottom: 16px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-soft);
+    display: flex; align-items: center; gap: 8px;
+  }
+  section h2::before {
+    content: ""; width: 4px; height: 18px; background: var(--accent);
+    border-radius: 2px; display: inline-block;
+  }
+  p { color: var(--text); font-size: 15px; }
+  .muted { color: var(--muted); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 500;
+  }
+
+  .edu-item { padding: 12px 0; border-bottom: 1px dashed var(--border); }
+  .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .edu-title { font-weight: 600; font-size: 15px; }
+  .edu-date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .edu-sub { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  .exp-item { padding: 14px 0; border-bottom: 1px dashed var(--border); }
+  .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .exp-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .exp-title { font-weight: 600; font-size: 15px; }
+  .exp-date { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .exp-org { color: var(--accent); font-size: 14px; font-weight: 500; margin-top: 2px; }
+  .exp-item ul { margin: 8px 0 0 18px; }
+  .exp-item li { font-size: 14.5px; margin-bottom: 6px; color: var(--text); }
+  .exp-item li::marker { color: var(--accent); }
+
+  .pub-group-title {
+    font-size: 14px; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: .5px;
+    margin: 18px 0 8px;
+  }
+  .pub-group-title:first-of-type { margin-top: 4px; }
+  ol.pubs { list-style: none; counter-reset: pub; }
+  ol.pubs li {
+    position: relative; padding: 9px 0 9px 34px;
+    font-size: 14.5px; border-bottom: 1px solid #f0f3f7;
+  }
+  ol.pubs li:last-child { border-bottom: none; }
+  ol.pubs li::before {
+    counter-increment: pub; content: counter(pub);
+    position: absolute; left: 0; top: 10px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .venue { font-weight: 600; color: var(--accent); }
+  .authors { color: var(--muted); }
+
+  .service-line { font-size: 14.5px; margin-bottom: 8px; }
+  .skill-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14.5px; flex-wrap: wrap; }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-label { font-weight: 600; min-width: 190px; color: var(--text); }
+  .skill-value { color: var(--muted); flex: 1; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+
+  @media (max-width: 640px) {
+    header { padding: 26px 20px; gap: 18px; }
+    section { padding: 22px 20px; }
+    .avatar { width: 84px; height: 84px; font-size: 28px; }
+    .identity h1 { font-size: 23px; }
+    .skill-label { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="avatar">MZ</div>
+    <div class="identity">
+      <h1>Mengxiang Zhang</h1>
+      <div class="role">Post-Doctoral Fellow · Dept. of Civil Engineering · The University of Hong Kong</div>
+      <div class="contact">
+        <span>📍 Hong Kong, China</span>
+        <span>📞 (86) 13547893103</span>
+        <a href="mailto:mzxhang6@connect.hku.hk">✉ mzxhang6@connect.hku.hk</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Summary -->
+  <section>
+    <h2>About Me</h2>
+    <p>
+      I am a Post-Doctoral Researcher specializing in <strong>Large Language Model (LLM) post-training methodologies</strong>
+      and <strong>scalable multi-agent systems</strong>. I have a proven track record in developing novel data curation
+      and progressive distillation algorithms, validated on high-dimensional complex systems. My work bridges
+      algorithmic AI development (LLM-based agents) with deep optimization to solve complex, multi-stakeholder
+      decision-making problems.
+    </p>
+    <div class="tags">
+      <span class="tag">LLM Post-Training</span>
+      <span class="tag">Knowledge Distillation</span>
+      <span class="tag">Multi-Agent Systems</span>
+      <span class="tag">Algorithmic Game Theory</span>
+      <span class="tag">RAG</span>
+      <span class="tag">Complex Networks</span>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <h2>Professional Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <span class="exp-title">Post-Doctoral Fellow, Dept. of Civil Engineering</span>
+        <span class="exp-date">2023 – Present</span>
+      </div>
+      <div class="exp-org">The University of Hong Kong (HKU)</div>
+      <ul>
+        <li><strong>LLM-based Multi-Agent Systems:</strong> Developed an autonomous AutoGen framework with multi-layer verification to automate expert-level hydrological prediction and manage structural model uncertainty.</li>
+        <li><strong>Complex Multi-Agent Systems:</strong> Designed and deployed bi-level optimization frameworks to model strategic, non-cooperative games in high-dimensional systems, optimizing resource allocation.</li>
+        <li><strong>End-to-End Field Execution:</strong> Deployed in-situ sensing networks; engineered deep learning to detect anomalies and identify target variants in noisy environmental streams.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <span class="exp-title">Research Assistant, Dept. of Logistics &amp; Maritime Studies</span>
+        <span class="exp-date">2019</span>
+      </div>
+      <div class="exp-org">The Hong Kong Polytechnic University (PolyU)</div>
+      <ul>
+        <li><strong>Multi-Agent Behavioral Modeling:</strong> Simulating competing strategic behaviors within multi-level agent networks, applying algorithmic game theory to balance strict resource constraints against global optimization metrics.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section>
+    <h2>Education</h2>
+    <div class="edu-item">
+      <div class="edu-head">
+        <span class="edu-title">Ph.D. in Water &amp; Environmental Engineering</span>
+        <span class="edu-date">2019 – 2023</span>
+      </div>
+      <div class="edu-sub">Dept. of Civil Engineering, The University of Hong Kong</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-head">
+        <span class="edu-title">M.S. in Systems Science</span>
+        <span class="edu-date">2013 – 2016</span>
+      </div>
+      <div class="edu-sub">Business School, Sichuan University · Rank: 1/20</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-head">
+        <span class="edu-title">B.M. in Engineering Management</span>
+        <span class="edu-date">2009 – 2013</span>
+      </div>
+      <div class="edu-sub">Business School, Sichuan University · Rank: 1/50</div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section>
+    <h2>Selected Publications</h2>
+
+    <div class="pub-group-title">AI Foundations (LLM Post-Training, KD &amp; RAG)</div>
+    <ol class="pubs">
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2026). HALO: Homotopy-Augmented Layer Optimization for Stable LLM Post-training. <span class="venue">NeurIPS 2026</span>.</li>
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2026). Learning from Evolving Training Dynamics: An Entropy-Maximizing Data Curation Strategy for LLM Supervised Post-Training. <span class="venue">ACL 2026</span>.</li>
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2027). The Path Matters: Retention-Budget Continuation for Low-Rank LLM Post-Training. <span class="venue">ICLR 2027</span>.</li>
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2027). VISTA: Efficient Multi-Teacher On-Policy Distillation for Large Language Models via Routing-Preserving Importance Sampling. <span class="venue">AAAI 2027</span>.</li>
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2026). Calibrated Progressive Distillation: Co-Designing Curriculum and Target Mixing for Knowledge Distillation of LLMs. <span class="venue">ACL 2026</span>.</li>
+      <li><span class="authors">Zhang, M. and Liu, L.</span> (2025). Staged Knowledge Distillation Through Least-to-Most Prompting. <span class="venue">EMNLP 2025</span>.</li>
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2025). Exp4Fuse: A Rank Fusion Framework for Enhanced Sparse Retrieval using LLM-based Query Expansion. <span class="venue">ACL 2025</span>.</li>
+      <li><span class="authors">Liu, L. and Zhang, M.</span> (2025). GOLFer: Smaller LM-Generated Documents Hallucination Filter &amp; Combiner for Query Expansion in Information Retrieval. <span class="venue">ACL 2025</span>.</li>
+    </ol>
+
+    <div class="pub-group-title">Complex System Modelling</div>
+    <ol class="pubs">
+      <li><span class="authors">Zhang, M. and Chui, T.F.M.</span> (2025). A multiagent socio-hydrologic framework for integrated green infrastructures and water resource management. <span class="venue">Hydrology and Earth System Sciences</span>.</li>
+    </ol>
+  </section>
+
+  <!-- Service -->
+  <section>
+    <h2>Professional Service</h2>
+    <p class="service-line"><strong>Reviewer:</strong> ICLR 2027, NeurIPS 2026, ICML 2026, AAAI 2026 &amp; 2027, IJCAI 2026</p>
+    <p class="service-line"><strong>Memberships:</strong> AAAI (2026–present), ACL (2025–present), AGU (2022–present), IEEE (2015–present)</p>
+  </section>
+
+  <!-- Skills -->
+  <section>
+    <h2>Core Competencies</h2>
+    <div class="skill-row">
+      <div class="skill-label">AI &amp; Machine Learning</div>
+      <div class="skill-value">LLM Post-Training, Parameter-Efficient Fine-Tuning, Knowledge Distillation, Data Engineering, RAG</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">Complex System Modelling</div>
+      <div class="skill-value">Multi-Agent Systems, Algorithmic Game Theory, Complex Networks</div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">Engineering &amp; Tools</div>
+      <div class="skill-value">Python, PyTorch, Hugging Face, DeepSpeed, vLLM, Agent Frameworks (LangChain, AutoGen)</div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Mengxiang Zhang · Hosted on GitHub Pages
+  </footer>
+
+</div>
+</body>
+</html>
